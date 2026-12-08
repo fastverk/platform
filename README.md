@@ -149,3 +149,18 @@ exclude row: source repo, default-branch commit SHA, `module(name=...)`,
   separate vehicle.
 - Not a replacement for the existing implementation GitHub repos in this PR.
   Those remotes stay; this tree is an additional git/CI/release surface.
+
+
+## Consuming the Bazel modules together
+
+A downstream Bazel workspace initializes the Zig toolchain extension from its
+root `MODULE.bazel`. Use the same version as the Platform modules.
+
+```starlark
+bazel_dep(name = "hermetic_cc_toolchain", version = "4.1.0")
+zig_toolchains = use_extension("@hermetic_cc_toolchain//toolchain:ext.bzl", "toolchains")
+use_repo(zig_toolchains, "zig_sdk")
+```
+
+Use the registry settings and isolated extension flag from
+[`tools/ci/vehicle.bazelrc`](tools/ci/vehicle.bazelrc).
