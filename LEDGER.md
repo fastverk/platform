@@ -6,11 +6,11 @@ truth for what belongs in this git vehicle.
 
 **Git repo ≠ Bazel module.** Importing a tree does not rename `module(name=...)`
 and does not rewrite `module(version=...)`. SHAs below are the source default
-branch (`main`) at ledger write / import time.
+branch (`main`) at the last reconciliation or initial import.
 
 Status:
 
-- `imported` — subdirectory present; SHA is the subtree-imported commit.
+- `imported` — subdirectory present; SHA is the reconciled source tip.
 - `pending` — listed for a follow-up PR; SHA is source `main` HEAD when this
   row was written (or `—` when the source is not readable from this token).
   Do not pretend these are in the tree.
@@ -32,19 +32,19 @@ in this PR.
 
 | Module | Status | Source repo | Source SHA | `module(name)` | `module(version)` | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| forge | imported | [fastverk/forge](https://github.com/fastverk/forge) | `98591f75f411701cea00bcd0cf54f803cc2a140d` | forge | 0.0.7 | cluster 1; source CI is `bazel test //...` on Linux (incl. gateway OCI) and `//:forge_test` on macOS; tags `v0.0.1`–`v0.0.6`; registry.tbzl.dev has `forge` 0.0.1–0.0.6 |
-| tracker | imported | [fastverk/tracker](https://github.com/fastverk/tracker) | `3927db97f7904e5362271187177175b82a39a005` | tracker | 0.0.5 | cluster 1; source CI is `bazel test //...` on Linux and `//:tracker_test //:conformance` on macOS; tags `v0.0.1`–`v0.0.4` |
-| service-finder | imported | [fastverk/service-finder](https://github.com/fastverk/service-finder) | `abc764147a63ef0c48b84ad102010980ed8d5415` | service_finder | 0.0.1 | cluster 1; dir is `service-finder`, Bazel name is `service_finder`; source has no `ci.yml` — `codegen-drift.yml` (`cargo run -p codegen`) + `publish.yml`; tags are `service-finder-client-v0.0.1`–`v0.0.3` (Rust client crate), not the Bazel module; not on the registry |
-| wave | imported | [fastverk/wave](https://github.com/fastverk/wave) | `c689d650fe33e34507c42d3dcb65c56954454a07` | wave | 0.2.1 | cluster 1; source CI is `bazel test //...` on Linux and macOS; tags include `v0.0.1`, `v0.1.0`, `v0.2.0`; source MODULE.bazel was `0.1.0`; registry still at 0.0.1 |
+| forge | imported | [fastverk/forge](https://github.com/fastverk/forge) | `f4f2a9d2983ba27b27c0d4b5e81fe0758d0ee63c` | forge | 0.0.7 | cluster 1; source CI is `bazel test //...` on Linux (incl. gateway OCI) and `//:forge_test` on macOS; tags `v0.0.1`–`v0.0.6`; registry.tbzl.dev has `forge` 0.0.1–0.0.6 |
+| tracker | imported | [fastverk/tracker](https://github.com/fastverk/tracker) | `be26d116ab11e0ddc7cc762336d3e4c58baacd31` | tracker | 0.0.5 | cluster 1; source CI is `bazel test //...` on Linux and `//:tracker_test //:conformance` on macOS; tags `v0.0.1`–`v0.0.4` |
+| service-finder | imported | [fastverk/service-finder](https://github.com/fastverk/service-finder) | `62081388a8c1f9363a0e0af5b6f1dbc73715f8ef` | service_finder | 0.0.1 | cluster 1; dir is `service-finder`, Bazel name is `service_finder`; source has no `ci.yml` — `codegen-drift.yml` (`cargo run -p codegen`) + `publish.yml`; tags are `service-finder-client-v0.0.1`–`v0.0.3` (Rust client crate), not the Bazel module; not on the registry |
+| wave | imported | [fastverk/wave](https://github.com/fastverk/wave) | `6120f5c29d9bdd9a6b7bb9d5b7266c8a01985fa7` | wave | 0.2.1 | cluster 1; source CI is `bazel test //...` on Linux and macOS; tags include `v0.0.1`, `v0.1.0`, `v0.2.0`; source MODULE.bazel was `0.1.0`; registry still at 0.0.1 |
 
 ### Cutover provenance
 
-| Module | Reconciled source tip |
+| Module | Original subtree commit |
 | --- | --- |
-| Forge | `f4f2a9d2983ba27b27c0d4b5e81fe0758d0ee63c` |
-| Tracker | `be26d116ab11e0ddc7cc762336d3e4c58baacd31` |
-| Service Finder | `62081388a8c1f9363a0e0af5b6f1dbc73715f8ef` |
-| Wave | `6120f5c29d9bdd9a6b7bb9d5b7266c8a01985fa7` |
+| Forge | `98591f75f411701cea00bcd0cf54f803cc2a140d` |
+| Tracker | `3927db97f7904e5362271187177175b82a39a005` |
+| Service Finder | `abc764147a63ef0c48b84ad102010980ed8d5415` |
+| Wave | `c689d650fe33e34507c42d3dcb65c56954454a07` |
 
 The source tips are retained in Platform history. Forge's additive check
 summary fields are included in both the compatibility schemas and the
@@ -54,9 +54,8 @@ are retained in source history. Historical release refs use
 
 ### All four source repos are retired
 
-Each source repo's default-branch HEAD equalled its Source SHA above at
-retirement, so the imported trees and the sources were identical and no work
-was stranded. Each now carries a README banner and a `retired` workflow that
+The table above records the final reconciled source tips. The original import
+commits are listed under Cutover provenance. Each now carries a README banner and a `retired` workflow that
 fails a pull request touching anything but that banner. **This vehicle is the
 edit surface.**
 
