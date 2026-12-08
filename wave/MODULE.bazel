@@ -9,7 +9,7 @@
 # than from_cargo, which would otherwise try to double-manage forge.
 module(
     name = "wave",
-    version = "0.1.0",
+    version = "0.2.1",
 )
 
 bazel_dep(name = "platforms", version = "1.0.0")

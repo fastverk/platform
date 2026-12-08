@@ -32,10 +32,25 @@ in this PR.
 
 | Module | Status | Source repo | Source SHA | `module(name)` | `module(version)` | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| forge | imported | [fastverk/forge](https://github.com/fastverk/forge) | `98591f75f411701cea00bcd0cf54f803cc2a140d` | forge | 0.0.6 | cluster 1; source CI is `bazel test //...` on Linux (incl. gateway OCI) and `//:forge_test` on macOS; tags `v0.0.1`–`v0.0.6`; registry.tbzl.dev has `forge` 0.0.1–0.0.6 |
-| tracker | imported | [fastverk/tracker](https://github.com/fastverk/tracker) | `3927db97f7904e5362271187177175b82a39a005` | tracker | 0.0.4 | cluster 1; source CI is `bazel test //...` on Linux and `//:tracker_test //:conformance` on macOS; tags `v0.0.1`–`v0.0.4` |
+| forge | imported | [fastverk/forge](https://github.com/fastverk/forge) | `98591f75f411701cea00bcd0cf54f803cc2a140d` | forge | 0.0.7 | cluster 1; source CI is `bazel test //...` on Linux (incl. gateway OCI) and `//:forge_test` on macOS; tags `v0.0.1`–`v0.0.6`; registry.tbzl.dev has `forge` 0.0.1–0.0.6 |
+| tracker | imported | [fastverk/tracker](https://github.com/fastverk/tracker) | `3927db97f7904e5362271187177175b82a39a005` | tracker | 0.0.5 | cluster 1; source CI is `bazel test //...` on Linux and `//:tracker_test //:conformance` on macOS; tags `v0.0.1`–`v0.0.4` |
 | service-finder | imported | [fastverk/service-finder](https://github.com/fastverk/service-finder) | `abc764147a63ef0c48b84ad102010980ed8d5415` | service_finder | 0.0.1 | cluster 1; dir is `service-finder`, Bazel name is `service_finder`; source has no `ci.yml` — `codegen-drift.yml` (`cargo run -p codegen`) + `publish.yml`; tags are `service-finder-client-v0.0.1`–`v0.0.3` (Rust client crate), not the Bazel module; not on the registry |
-| wave | imported | [fastverk/wave](https://github.com/fastverk/wave) | `c689d650fe33e34507c42d3dcb65c56954454a07` | wave | 0.1.0 | cluster 1; source CI is `bazel test //...` on Linux and macOS; tags include `v0.0.1`, `v0.1.0`, `v0.2.0`; MODULE.bazel on HEAD is `0.1.0` (kept); registry still at 0.0.1 |
+| wave | imported | [fastverk/wave](https://github.com/fastverk/wave) | `c689d650fe33e34507c42d3dcb65c56954454a07` | wave | 0.2.1 | cluster 1; source CI is `bazel test //...` on Linux and macOS; tags include `v0.0.1`, `v0.1.0`, `v0.2.0`; source MODULE.bazel was `0.1.0`; registry still at 0.0.1 |
+
+### Cutover provenance
+
+| Module | Reconciled source tip |
+| --- | --- |
+| Forge | `f4f2a9d2983ba27b27c0d4b5e81fe0758d0ee63c` |
+| Tracker | `be26d116ab11e0ddc7cc762336d3e4c58baacd31` |
+| Service Finder | `62081388a8c1f9363a0e0af5b6f1dbc73715f8ef` |
+| Wave | `6120f5c29d9bdd9a6b7bb9d5b7266c8a01985fa7` |
+
+The source tips are retained in Platform history. Forge's additive check
+summary fields are included in both the compatibility schemas and the
+canonical Fastverk Contracts release. Source retirement banners and workflows
+are retained in source history. Historical release refs use
+`import/<module>/<original-tag>`.
 
 ### All four source repos are retired
 
