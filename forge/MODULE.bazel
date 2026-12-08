@@ -22,7 +22,7 @@ bazel_dep(name = "protobuf", version = "33.4")
 bazel_dep(name = "fastverk_contracts", version = "0.0.1")
 git_override(
     module_name = "fastverk_contracts",
-    commit = "b29ea43aa54a8f77f3771aea01006a971d9038e7",
+    commit = "9a57913cccb76a62f34a897f35144f396ca119e4",
     remote = "https://github.com/fastverk/contracts.git",
 )
 
